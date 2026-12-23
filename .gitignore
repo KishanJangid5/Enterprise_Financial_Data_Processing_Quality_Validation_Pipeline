@@ -1,0 +1,23 @@
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Log files
+logs/*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# DBT generated files
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/

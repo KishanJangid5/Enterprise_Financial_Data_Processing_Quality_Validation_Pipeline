@@ -1,0 +1,4 @@
+"invoice_id","vendor_id","vendor_name","po_id","invoice_date","invoice_amount","issue_type","record_status"
+"INV004","V004","Prime Solutions","PO104","2026-01-12",60000.00,"DUPLICATE_INVOICE","REJECTED"
+"INV006","V999",NULL,"PO999","2026-01-18",15000.00,"INVALID_VENDOR","REJECTED"
+"INV007","V002","Global Supplies","PO102","2026-01-20",NULL,"MISSING_AMOUNT","REJECTED"
