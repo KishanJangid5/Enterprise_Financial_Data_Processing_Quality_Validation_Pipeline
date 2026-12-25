@@ -1,0 +1,11 @@
+
+version: 2
+
+sources:
+  - name: financial_raw
+    database: prgx_data_services
+    schema: public
+    tables:
+      - name: raw_invoices
+      - name: raw_vendors
+      - name: raw_purchase_orders

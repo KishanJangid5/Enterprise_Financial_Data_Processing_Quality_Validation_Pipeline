@@ -1,23 +1,21 @@
-
 # Environment variables and secrets
 .env
 .env.*
 
-# Python virtual environment
+# Python virtual environment and cache
 .venv/
-
-# Python cache files
 __pycache__/
 *.py[cod]
 
-# Log files
+# Logs
 logs/*.log
 
 # Temporary files
 *.tmp
 *.bak
 
-# DBT generated files
-dbt_project/target/
-dbt_project/logs/
-dbt_project/dbt_packages/
+# dbt generated files
+financial_data_dbt/target/
+financial_data_dbt/logs/
+financial_data_dbt/dbt_packages/
+financial_data_dbt/.user.yml

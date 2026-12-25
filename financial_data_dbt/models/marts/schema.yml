@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: mart_invoice_classified
+    description: "Invoice-level classification and validation results."
+
+    columns:
+      - name: invoice_id
+        description: "Source invoice identifier."
+        data_tests:
+          - not_null
+
+      - name: record_status
+        description: "Final invoice processing status."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - ACCEPTED
+                  - REJECTED
+                  - REVIEW
+
+      - name: issue_type
+        description: "Primary validation issue identified for the invoice."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - NO_ISSUE
+                  - DUPLICATE_INVOICE
+                  - MISSING_AMOUNT
+                  - INVALID_VENDOR
+                  - INVALID_PURCHASE_ORDER
+                  - AMOUNT_VARIANCE
+
+  - name: mart_po_reconciliation
+    description: "Purchase-order-level invoice reconciliation results."
+
+    columns:
+      - name: po_id
+        description: "Purchase order identifier."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: reconciliation_status
+        description: "Final purchase order reconciliation status."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - NO_INVOICES
+                  - INCOMPLETE_DATA
+                  - POTENTIAL_OVERBILLING
+                  - UNDER_BILLED
+                  - BALANCED
