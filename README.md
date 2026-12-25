@@ -1,481 +1,543 @@
-&#x20;\<div align="center">
+# Enterprise Financial Data Processing & Quality Validation Pipeline
 
-# 🏢 Enterprise Financial Data Processing & Quality Validation Pipeline
+**A Python, PostgreSQL, SQL, and dbt-based data processing pipeline for financial invoice validation, data quality monitoring, purchase order reconciliation, and structured delivery reporting.**
 
-### An End-to-End Data Engineering & Data Quality Project
-
-**Building an automated financial data pipeline to ingest, validate, transform, reconcile, and deliver invoice data using Python, PostgreSQL, SQL, and dbt.**
-
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/Project-Data%20Engineering-3776AB?style=for-the-badge](https://img.shields.io/badge/Project-Data%20Engineering-3776AB?style=for-the-badge)" alt="Data Engineering"/>
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python"/>
-&#x20; \<img src="[https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" alt="PostgreSQL"/>
-&#x20; \<img src="[https://img.shields.io/badge/Transformation-dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white](https://img.shields.io/badge/Transformation-dbt-FF694B?style=for-the-badge\&logo=dbt\&logoColor=white)" alt="dbt"/>
-&#x20; \<img src="[https://img.shields.io/badge/Testing-Unittest-2EA44F?style=for-the-badge](https://img.shields.io/badge/Testing-Unittest-2EA44F?style=for-the-badge)" alt="Testing"/>
-\</p>
-
-\<p>
-&#x20; \<a href="[https://github.com/KishanJangid5/Enterprise_Financial_Data_Processing_Quality_Validation_Pipeline](https://github.com/KishanJangid5/Enterprise_Financial_Data_Processing_Quality_Validation_Pipeline)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=flat&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Repository-181717?style=flat\&logo=github\&logoColor=white)" alt="GitHub Repository"/>
-&#x20; \</a>
-&#x20; \<a href="[https://github.com/KishanJangid5](https://github.com/KishanJangid5)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-My%20Profile-181717?style=flat&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-My%20Profile-181717?style=flat\&logo=github\&logoColor=white)" alt="GitHub Profile"/>
-&#x20; \</a>
-\</p>
-
-\</div>
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-336791)
+![dbt](https://img.shields.io/badge/Transformation-dbt-orange)
+![SQL](https://img.shields.io/badge/SQL-PostgreSQL-blue)
+![Testing](https://img.shields.io/badge/Tests-Passing-brightgreen)
+![Git](https://img.shields.io/badge/Version_Control-Git-orange)
 
 ---
 
-## 📌 About This Project
+## 1. Project Overview
 
-Welcome to my **Enterprise Financial Data Processing & Quality Validation Pipeline** project!
+The **Enterprise Financial Data Processing & Quality Validation Pipeline** is an end-to-end data engineering project designed to demonstrate how financial transaction data can be ingested, validated, transformed, reconciled, tested, and prepared for downstream delivery.
 
-This project demonstrates an end-to-end data engineering workflow for processing financial invoice data.
+The project uses synthetic invoice, vendor, and purchase order datasets to simulate common financial data processing scenarios.
 
-The pipeline ingests invoice, vendor, and purchase order records from CSV files, loads them into PostgreSQL, applies SQL-based transformations, identifies data quality issues, performs purchase order reconciliation, and generates structured delivery files.
+The pipeline identifies data quality issues such as:
 
-The project uses **Python, PostgreSQL, SQL, and dbt** to demonstrate how raw financial data can be transformed into validated and categorized datasets.
+- Duplicate invoices
+- Missing invoice amounts
+- Invalid vendor references
+- Invalid purchase order references
+- Invoice and purchase order amount variances
+- Potential purchase order overbilling
 
-The objective is to build a reliable and automated data processing workflow while maintaining data quality, traceability, and consistency.
+It then classifies invoice records, reconciles purchase orders against invoice totals, runs automated data quality tests, and generates structured CSV delivery files.
 
-**Important:** This is an independently developed portfolio project using synthetic sample data. It is not PRGX's internal system, implementation, or proprietary business logic.
+The solution combines Python automation, PostgreSQL database processing, SQL transformations, dbt modeling, automated testing, and Git-based version control.
 
-## 🎯 Project Objectives
+**Important:** This is an independently developed portfolio project using synthetic data. It is not PRGX's internal software, proprietary workflow, or actual production implementation.
 
-| Objective              | Description                                                                       |
-| :--------------------- | :-------------------------------------------------------------------------------- |
-| Data Ingestion         | Load invoice, vendor, and purchase order CSV files into PostgreSQL                |
-| Data Validation        | Identify missing values, duplicates, invalid references, and amount discrepancies |
-| Data Transformation    | Create structured and enriched datasets using SQL                                 |
-| Invoice Classification | Categorize invoices as Accepted, Rejected, or Review                              |
-| PO Reconciliation      | Compare purchase order amounts against invoiced amounts                           |
-| dbt Transformation     | Build staging, intermediate, and mart models                                      |
-| Automated Testing      | Validate data using Python unit tests and dbt tests                               |
-| Pipeline Automation    | Execute all processing stages through a single Python orchestrator                |
-| Data Delivery          | Export categorized invoice records and reconciliation results                     |
-| Logging                | Maintain execution logs for pipeline monitoring                                   |
+---
 
-## 📂 Dataset Overview
+## 2. Project Objectives
 
-The project uses **synthetic financial transaction data** generated through Python.
+The main objectives are to:
 
-Three CSV files are used as input datasets.
+1. Generate and process structured financial sample data.
+2. Load raw CSV datasets into PostgreSQL.
+3. Build SQL-based data transformation and validation logic.
+4. Identify and categorize financial data quality exceptions.
+5. Classify invoices into Accepted, Rejected, and Review categories.
+6. Reconcile invoice amounts against purchase order values.
+7. Implement a modular transformation architecture using dbt.
+8. Create automated schema and business-rule tests.
+9. Automate the complete pipeline using Python.
+10. Generate standardized delivery files and a delivery manifest.
+11. Maintain logs and handle pipeline execution failures.
+12. Validate the solution through automated integration tests.
 
-| Dataset         | Description                 | Records |
-| :-------------- | :-------------------------- | ------: |
-| Invoices        | Invoice transaction details |       8 |
-| Vendors         | Vendor master information   |       4 |
-| Purchase Orders | Purchase order details      |       4 |
-| **Total**       | **Input records**           |  **16** |
+---
 
-### 📊 Dataset Attributes
+## 3. Technology Stack
 
-**1. Invoices**
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Data ingestion, automation, validation, exports, logging |
+| PostgreSQL 19 | Relational database and data storage |
+| SQL | Data transformation, classification, validation, reconciliation |
+| dbt Core | Modular data transformation and testing |
+| dbt-postgres | PostgreSQL adapter for dbt |
+| psycopg2 | Python-to-PostgreSQL connectivity |
+| python-dotenv | Environment variable management |
+| CSV | Source datasets and delivery outputs |
+| Git | Version control |
+| GitHub | Project repository and source code hosting |
+| VS Code | Development environment |
+| pgAdmin 4 | PostgreSQL database administration |
 
-| Column       | Description              |
-| :----------- | :----------------------- |
-| invoice_id   | Unique invoice reference |
-| vendor_id    | Vendor reference         |
-| po_id        | Purchase order reference |
-| invoice_date | Invoice transaction date |
-| amount       | Invoice amount           |
+---
 
-**2. Vendors**
+## 4. Project Architecture
 
-| Column      | Description      |
-| :---------- | :--------------- |
-| vendor_id   | Vendor reference |
-| vendor_name | Vendor name      |
-| country     | Vendor country   |
-
-**3. Purchase Orders**
-
-| Column    | Description                    |
-| :-------- | :----------------------------- |
-| po_id     | Purchase order reference       |
-| vendor_id | Associated vendor              |
-| po_amount | Approved purchase order amount |
-
-### ⚠️ Intentional Data Quality Issues
-
-The synthetic dataset includes deliberately introduced data quality scenarios to demonstrate validation and exception handling.
-
-| Issue                  | Description                                           |
-| :--------------------- | :---------------------------------------------------- |
-| Duplicate Invoice      | Duplicate invoice reference                           |
-| Invalid Vendor         | Invoice references a vendor that does not exist       |
-| Invalid Purchase Order | Invoice references an invalid PO                      |
-| Missing Amount         | Invoice amount is missing                             |
-| Amount Variance        | Invoice amount differs from its purchase order amount |
-
-These scenarios allow the pipeline to demonstrate how financial records can be identified, classified, and handled before downstream delivery.
-
-## 🧠 Analytical & Processing Areas
-
-\<table>
-&#x20; \<tr>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🔹 Data Ingestion\</h3>
-&#x20;     \<ul>
-&#x20;       \<li>CSV file processing\</li>
-&#x20;       \<li>Python database connectivity\</li>
-&#x20;       \<li>PostgreSQL loading\</li>
-&#x20;       \<li>Transaction management\</li>
-&#x20;     \</ul>
-&#x20;   \</td>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🔹 Data Quality\</h3>
-&#x20;     \<ul>
-&#x20;       \<li>Duplicate detection\</li>
-&#x20;       \<li>Missing-value validation\</li>
-&#x20;       \<li>Referential validation\</li>
-&#x20;       \<li>Amount variance checks\</li>
-&#x20;     \</ul>
-&#x20;   \</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🔹 Data Transformation\</h3>
-&#x20;     \<ul>
-&#x20;       \<li>SQL transformations\</li>
-&#x20;       \<li>dbt staging models\</li>
-&#x20;       \<li>Intermediate models\</li>
-&#x20;       \<li>Data marts\</li>
-&#x20;     \</ul>
-&#x20;   \</td>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🔹 Financial Reconciliation\</h3>
-&#x20;     \<ul>
-&#x20;       \<li>Invoice classification\</li>
-&#x20;       \<li>PO-level aggregation\</li>
-&#x20;       \<li>Amount comparison\</li>
-&#x20;       \<li>Reconciliation status\</li>
-&#x20;     \</ul>
-&#x20;   \</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🔹 Automated Testing\</h3>
-&#x20;     \<ul>
-&#x20;       \<li>Python unit testing\</li>
-&#x20;       \<li>dbt schema tests\</li>
-&#x20;       \<li>Custom SQL tests\</li>
-&#x20;       \<li>Data consistency checks\</li>
-&#x20;     \</ul>
-&#x20;   \</td>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🔹 Data Delivery\</h3>
-&#x20;     \<ul>
-&#x20;       \<li>CSV exports\</li>
-&#x20;       \<li>Delivery manifest\</li>
-&#x20;       \<li>Execution logging\</li>
-&#x20;       \<li>Pipeline orchestration\</li>
-&#x20;     \</ul>
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
-
-## ⚙️ Technology Stack
-
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python"/>
-&#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" alt="PostgreSQL"/>
-&#x20; \<img src="[https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=sqlite&logoColor=white](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge\&logo=sqlite\&logoColor=white)" alt="SQL"/>
-&#x20; \<img src="[https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white](https://img.shields.io/badge/dbt-FF694B?style=for-the-badge\&logo=dbt\&logoColor=white)" alt="dbt"/>
-&#x20; \<img src="[https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white](https://img.shields.io/badge/Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)" alt="Git"/>
-&#x20; \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub"/>
-&#x20; \<img src="[https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge\&logo=visualstudiocode\&logoColor=white)" alt="VS Code"/>
-\</p>
-
-| Technology    | Purpose                                             |
-| :------------ | :-------------------------------------------------- |
-| Python        | Core programming and pipeline orchestration         |
-| PostgreSQL    | Relational database for raw and transformed data    |
-| SQL           | Data transformation, validation, and reconciliation |
-| dbt Core      | Modular data transformation and testing             |
-| psycopg2      | Python-to-PostgreSQL connectivity                   |
-| python-dotenv | Environment variable management                     |
-| unittest      | Python automated testing                            |
-| Git           | Version control                                     |
-| GitHub        | Source code hosting and project documentation       |
-| VS Code       | Development environment                             |
-| pgAdmin 4     | PostgreSQL database management                      |
-
-## 🔄 Project Workflow
-
-The following diagram illustrates the complete automated financial data processing pipeline.
-
-```mermaid
-flowchart TD
-    A["📁 Generate Sample CSV Data"] --> B["📥 Load CSV Files"]
-    B --> C["🗄️ PostgreSQL Raw Tables"]
-    C --> D["⚙️ SQL Transformations"]
-    D --> E["🔍 Data Quality Validation"]
-    E --> F["🧱 dbt Build and Tests"]
-    F --> G["📊 Invoice Classification"]
-    F --> H["💰 PO Reconciliation"]
-    G --> I["📤 Delivery File Export"]
-    H --> I
-    I --> J["📋 Delivery Manifest"]
-    J --> K["✅ Pipeline Completed"]
-```
-
-### Pipeline Execution Stages
-
-| Stage | Process                 | Description                                            |
-| :---: | :---------------------- | :----------------------------------------------------- |
-|   1   | CSV Ingestion           | Loads raw invoice, vendor, and PO data                 |
-|   2   | SQL Transformation      | Executes SQL transformation scripts                    |
-|   3   | Data Quality Validation | Identifies data quality exceptions                     |
-|   4   | dbt Build and Tests     | Builds models and executes automated tests             |
-|   5   | Delivery Exports        | Generates categorized invoice and reconciliation files |
-|   6   | Delivery Manifest       | Creates a manifest containing output file details      |
-
-All six stages are orchestrated through a single Python script.
-
-## 📊 Data Quality Results
-
-The pipeline successfully identified **7 data quality findings** across the synthetic invoice dataset.
-
-| Data Quality Issue     | Findings |
-| :--------------------- | -------: |
-| AMOUNT_VARIANCE        |        2 |
-| DUPLICATE_INVOICE      |        2 |
-| INVALID_PURCHASE_ORDER |        1 |
-| INVALID_VENDOR         |        1 |
-| MISSING_AMOUNT         |        1 |
-| **Total Findings**     |    **7** |
-
-A single invoice can contain more than one quality issue. Therefore, the number of findings is not necessarily equal to the number of affected invoices.
-
-### Invoice Classification Results
-
-Invoices are categorized into three processing outcomes.
-
-| Classification | Records | Description                                      |
-| :------------- | ------: | :----------------------------------------------- |
-| ACCEPTED       |       3 | Records passing the implemented validation rules |
-| REJECTED       |       3 | Records with critical data quality issues        |
-| REVIEW         |       2 | Records requiring further investigation          |
-| **Total**      |   **8** | **Invoice records processed**                    |
-
-Amount discrepancies are categorized for review rather than automatically rejected.
-
-## 💰 Purchase Order Reconciliation
-
-The pipeline compares invoice totals against their associated purchase order amounts.
-
-| Purchase Order | PO Amount | Invoiced Amount | Difference |
-| :------------- | --------: | --------------: | ---------: |
-| PO101          |    50,000 |          75,000 |    +25,000 |
-| PO102          |    75,000 |          75,000 |          0 |
-| PO103          |    30,000 |          32,000 |     +2,000 |
-| PO104          |    60,000 |          60,000 |          0 |
-
-The reconciliation process identifies differences between purchase order values and invoiced amounts.
-
-A positive difference is flagged as potential overbilling for further investigation. It is not, by itself, proof of an incorrect invoice, because purchase order amendments and business rules may affect the expected amount.
-
-## 🧱 dbt Data Transformation
-
-The project uses dbt Core to organize SQL transformations into modular data models.
-
-### dbt Model Architecture
-
-| Layer        | Purpose                                        | Models                                            |
-| :----------- | :--------------------------------------------- | :------------------------------------------------ |
-| Staging      | Clean and standardize raw source data          | stg_invoices, stg_vendors, stg_purchase_orders    |
-| Intermediate | Enrich invoice records and identify exceptions | int_invoice_enriched, int_data_quality_exceptions |
-| Marts        | Create business-ready outputs                  | mart_invoice_classified, mart_po_reconciliation   |
-
-### dbt Testing
-
-The project includes:
-
-- Not-null tests
-- Accepted-values tests
-- Unique-value tests
-- Custom invoice classification validation
-- Custom PO reconciliation calculation validation
-
-The dbt build executes model creation and associated tests as part of the automated workflow.
-
-## ✅ Testing & Execution Results
-
-The project was tested through both Python unit tests and dbt tests.
-
-### Python Unit Testing
-
-| Test Category                 |         Result |
-| :---------------------------- | -------------: |
-| Raw invoice count             |           PASS |
-| Raw vendor count              |           PASS |
-| Raw PO count                  |           PASS |
-| Accepted invoice count        |           PASS |
-| Rejected invoice count        |           PASS |
-| Review invoice count          |           PASS |
-| Data quality exception checks |           PASS |
-| Delivery file record counts   |           PASS |
-| **Total Python Tests**        | **16/16 PASS** |
-
-### dbt Build Results
-
-| Component                   |      Result |
-| :-------------------------- | ----------: |
-| dbt Models                  |           7 |
-| dbt Data Tests              |          11 |
-| Total Successful Operations |   **18/18** |
-| dbt Build Status            | **SUCCESS** |
-
-### Final Pipeline Status
-
-\<details>
-\<summary>\<b>📋 View End-to-End Pipeline Results\</b>\</summary>
+The pipeline follows a structured data processing workflow.
 
 ```text
-==================================================
-ENTERPRISE FINANCIAL DATA PROCESSING PIPELINE
-==================================================
-
-STAGE 1: CSV DATA INGESTION
-Status: SUCCESS
-Invoices Loaded: 8
-Vendors Loaded: 4
-Purchase Orders Loaded: 4
-
-STAGE 2: SQL TRANSFORMATIONS
-Status: SUCCESS
-SQL Scripts Executed: 5
-
-STAGE 3: DATA QUALITY VALIDATION
-Status: SUCCESS
-Total Findings: 7
-
-STAGE 4: DBT BUILD AND TESTS
-Status: SUCCESS
-Successful Operations: 18/18
-
-STAGE 5: DELIVERY FILE EXPORTS
-Status: SUCCESS
-Accepted Invoices: 3
-Rejected Invoices: 3
-Review Invoices: 2
-PO Reconciliation: 4
-
-STAGE 6: DELIVERY MANIFEST
-Status: SUCCESS
-Manifest Generated Successfully
-
-==================================================
-PIPELINE COMPLETED SUCCESSFULLY!
-==================================================
+                  SYNTHETIC SOURCE DATA
+                           |
+             +-------------+-------------+
+             |             |             |
+          Invoices       Vendors     Purchase Orders
+          CSV File      CSV File        CSV File
+             |             |             |
+             +-------------+-------------+
+                           |
+                           v
+                  PYTHON DATA INGESTION
+                           |
+                           v
+                    POSTGRESQL
+                       RAW LAYER
+                           |
+               +-----------+-----------+
+               |                       |
+               v                       v
+          SQL TRANSFORMATIONS      DBT TRANSFORMATIONS
+               |                       |
+               v                       v
+          SQL VALIDATION          STAGING MODELS
+               |                       |
+               v                       v
+        DATA QUALITY REPORT     INTERMEDIATE MODELS
+                                       |
+                                       v
+                                  MART MODELS
+                                       |
+                                       v
+                                 DBT TESTS
+                                       |
+                                       v
+                            INVOICE CLASSIFICATION
+                                       |
+                                       v
+                            PO RECONCILIATION
+                                       |
+                                       v
+                            PYTHON DELIVERY EXPORTS
+                                       |
+                                       v
+                              DELIVERY MANIFEST
+                                       |
+                                       v
+                              FINAL CSV FILES
 ```
 
-\</details>
+The Python orchestrator executes the complete workflow and records pipeline execution events in a log file.
 
-## 📁 Repository Structure
+---
+
+## 5. Repository Structure
 
 ```text
 Enterprise_Financial_Data_Processing_Quality_Validation_Pipeline/
 │
-├── 📂 data/
-│   ├── 📂 raw/
+├── .env
+├── .gitignore
+├── README.md
+│
+├── data/
+│   ├── raw/
 │   │   ├── invoices.csv
 │   │   ├── vendors.csv
 │   │   └── purchase_orders.csv
 │   │
-│   ├── 📂 processed/
-│   ├── 📂 rejected/
+│   ├── processed/
+│   ├── rejected/
 │   │
-│   └── 📂 delivery/
+│   └── delivery/
 │       ├── accepted_invoices.csv
 │       ├── rejected_invoices.csv
 │       ├── review_invoices.csv
 │       ├── po_reconciliation.csv
 │       └── delivery_manifest.csv
 │
-├── 📂 python/
+├── python/
 │   ├── generate_sample_data.py
-│   ├── create_delivery_manifest.py
 │   ├── db_connection.py
 │   ├── check_table_counts.py
 │   ├── load_csv_to_postgres.py
 │   ├── run_sql_pipeline.py
 │   ├── validate_data_quality.py
 │   ├── export_delivery_files.py
-│   ├── run_pipeline.py
-│   └── pipeline_logger.py
+│   ├── create_delivery_manifest.py
+│   ├── pipeline_logger.py
+│   └── run_pipeline.py
 │
-├── 📂 sql/
+├── sql/
 │   ├── 01_create_enriched_view.sql
 │   ├── 02_create_data_quality_exceptions.sql
 │   ├── 03_create_invoice_classification.sql
 │   ├── 04_create_po_reconciliation.sql
 │   └── 05_create_delivery_views.sql
 │
-├── 📂 financial_data_dbt/
-│   ├── 📂 models/
-│   │   ├── 📂 staging/
-│   │   ├── 📂 intermediate/
-│   │   └── 📂 marts/
-│   ├── 📂 tests/
-│   ├── 📂 macros/
-│   ├── 📂 seeds/
-│   ├── 📂 snapshots/
+├── financial_data_dbt/
 │   ├── dbt_project.yml
-│   └── README.md
+│   ├── models/
+│   │   ├── staging/
+│   │   │   ├── sources.yml
+│   │   │   ├── stg_invoices.sql
+│   │   │   ├── stg_vendors.sql
+│   │   │   └── stg_purchase_orders.sql
+│   │   │
+│   │   ├── intermediate/
+│   │   │   ├── int_invoice_enriched.sql
+│   │   │   └── int_data_quality_exceptions.sql
+│   │   │
+│   │   └── marts/
+│   │       ├── mart_invoice_classified.sql
+│   │       ├── mart_po_reconciliation.sql
+│   │       └── schema.yml
+│   │
+│   └── tests/
+│       ├── assert_invoice_status_matches_issue.sql
+│       └── assert_po_reconciliation_math.sql
 │
-├── 📂 tests/
+├── tests/
 │   └── test_pipeline.py
 │
-├── 📂 logs/
-│
-├── 📄 .gitignore
-├── 📄 README.md
-└── 📄 requirements.txt
+└── logs/
+    └── pipeline.log
 ```
 
-## 🚀 How to Run This Project
+**Note:** `.env`, `.venv`, generated dbt artifacts, and log files are excluded from Git using `.gitignore`. The `.env` file is created locally and is not part of the published repository.
 
-Follow these steps to execute the project on your local machine.
+---
 
-### 1. Clone the Repository
+## 6. Sample Dataset
 
-```bash
+The project uses three synthetic source datasets.
+
+### Invoices
+
+Contains invoice transaction information.
+
+| Column | Description |
+|---|---|
+| invoice_id | Invoice identifier |
+| vendor_id | Vendor reference |
+| po_id | Purchase order reference |
+| invoice_date | Invoice transaction date |
+| amount | Invoice amount |
+
+### Vendors
+
+Contains vendor master information.
+
+| Column | Description |
+|---|---|
+| vendor_id | Vendor identifier |
+| vendor_name | Vendor name |
+| country | Vendor country |
+
+### Purchase Orders
+
+Contains purchase order information.
+
+| Column | Description |
+|---|---|
+| po_id | Purchase order identifier |
+| vendor_id | Vendor reference |
+| po_amount | Approved purchase order amount |
+
+### Sample data characteristics
+
+The synthetic dataset contains:
+
+- 8 invoice records
+- 4 vendor records
+- 4 purchase order records
+
+It intentionally includes duplicate records, missing values, invalid references, and amount discrepancies to demonstrate validation and exception handling.
+
+---
+
+## 7. Data Quality Validation
+
+The pipeline implements multiple financial data quality checks.
+
+| Validation rule | Description |
+|---|---|
+| Duplicate Invoice | Identifies repeated invoice identifiers |
+| Missing Amount | Identifies invoices without an amount |
+| Invalid Vendor | Identifies vendor references missing from vendor master data |
+| Invalid Purchase Order | Identifies purchase order references missing from purchase order data |
+| Amount Variance | Identifies differences between invoice amount and purchase order amount |
+
+### Sample validation results
+
+| Exception type | Findings |
+|---|---:|
+| AMOUNT_VARIANCE | 2 |
+| DUPLICATE_INVOICE | 2 |
+| INVALID_PURCHASE_ORDER | 1 |
+| INVALID_VENDOR | 1 |
+| MISSING_AMOUNT | 1 |
+| **Total findings** | **7** |
+
+These are exception findings, not necessarily seven distinct invoices. One invoice can have multiple validation issues.
+
+### Invoice classification
+
+Each invoice is assigned a processing status.
+
+| Status | Meaning |
+|---|---|
+| ACCEPTED | Invoice passes the implemented validation rules |
+| REJECTED | Invoice contains a critical validation issue |
+| REVIEW | Invoice has an amount variance requiring further investigation |
+
+The classification logic is implemented in SQL and dbt.
+
+Amount variances are classified for review rather than automatically rejected.
+
+---
+
+## 8. Purchase Order Reconciliation
+
+The reconciliation process compares purchase order amounts with the total invoice amounts associated with each purchase order.
+
+The calculation is:
+
+```sql
+reconciliation_difference =
+    total_invoiced_amount - po_amount
+```
+
+### Reconciliation statuses
+
+| Status | Meaning |
+|---|---|
+| NO_INVOICES | No associated invoices |
+| INCOMPLETE_DATA | Associated invoice data is incomplete |
+| POTENTIAL_OVERBILLING | Total invoiced amount exceeds the PO amount |
+| UNDER_BILLED | Total invoiced amount is below the PO amount |
+| BALANCED | Total invoiced amount equals the PO amount |
+
+### Sample reconciliation results
+
+| PO ID | PO Amount | Invoiced Amount | Difference | Status |
+|---|---:|---:|---:|---|
+| PO101 | 50,000 | 75,000 | 25,000 | POTENTIAL_OVERBILLING |
+| PO102 | 75,000 | 75,000 | 0 | BALANCED |
+| PO103 | 30,000 | 32,000 | 2,000 | POTENTIAL_OVERBILLING |
+| PO104 | 60,000 | 60,000 | 0 | BALANCED |
+
+A positive difference is an investigation flag, not proof of overbilling. Purchase order amendments and applicable business rules must also be considered.
+
+---
+
+## 9. dbt Transformation Architecture
+
+The project uses dbt Core with the PostgreSQL adapter to implement modular transformations.
+
+### Staging layer
+
+Staging models read raw PostgreSQL tables and standardize the source fields.
+
+- `stg_invoices`
+- `stg_vendors`
+- `stg_purchase_orders`
+
+### Intermediate layer
+
+Intermediate models combine and prepare data for downstream processing.
+
+- `int_invoice_enriched`
+- `int_data_quality_exceptions`
+
+### Mart layer
+
+Mart models produce business-ready outputs.
+
+- `mart_invoice_classified`
+- `mart_po_reconciliation`
+
+### dbt testing
+
+The project includes schema tests and custom SQL business-rule tests.
+
+Schema tests cover:
+
+- Not-null constraints
+- Accepted values
+- Unique purchase order identifiers
+
+Singular tests cover:
+
+- Correct mapping between invoice issue types and processing statuses
+- Mathematical consistency of PO reconciliation calculations
+
+### dbt test results
+
+**11 out of 11 data tests passed.**
+
+---
+
+## 10. End-to-End Pipeline Automation
+
+The main orchestration script is:
+
+```text
+python/run_pipeline.py
+```
+
+It executes six stages in sequence.
+
+| Stage | Description |
+|---|---|
+| 1. CSV Ingestion | Loads source CSV files into PostgreSQL |
+| 2. SQL Transformations | Executes the five SQL transformation scripts |
+| 3. Data Quality Validation | Summarizes financial data exceptions |
+| 4. dbt Build and Tests | Builds dbt models and executes tests |
+| 5. Delivery File Exports | Exports business-ready dbt mart records |
+| 6. Delivery Manifest | Generates a manifest containing delivery file information |
+
+The orchestrator uses Python subprocess execution and checks stage exit codes. A failed stage stops the pipeline.
+
+The logging module records execution events, stage completion, and errors.
+
+---
+
+## 11. Delivery Outputs
+
+The pipeline generates five delivery files.
+
+| File | Purpose |
+|---|---|
+| accepted_invoices.csv | Invoices that passed validation |
+| rejected_invoices.csv | Invoices rejected by validation rules |
+| review_invoices.csv | Invoices requiring investigation |
+| po_reconciliation.csv | Purchase order reconciliation results |
+| delivery_manifest.csv | Delivery file names, record counts, descriptions, and generation timestamps |
+
+### Sample delivery counts
+
+| Output | Records |
+|---|---:|
+| Accepted invoices | 3 |
+| Rejected invoices | 3 |
+| Review invoices | 2 |
+| PO reconciliation | 4 |
+
+The delivery manifest records metadata for the four exported business files.
+
+---
+
+## 12. Automated Testing
+
+The project includes Python integration tests and dbt tests.
+
+### Python integration tests
+
+Test file:
+
+```text
+tests/test_pipeline.py
+```
+
+The suite validates:
+
+- Raw invoice count
+- Raw vendor count
+- Raw purchase order count
+- Accepted invoice count
+- Rejected invoice count
+- Review invoice count
+- Data quality exception counts
+- Delivery file record counts
+
+Execution:
+
+```powershell
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+**Result: 16 tests passed.**
+
+These integration tests require a working PostgreSQL connection and the pipeline's expected output files.
+
+### dbt tests
+
+From the dbt project directory:
+
+```powershell
+cd financial_data_dbt
+dbt test
+```
+
+**Result: 11 tests passed.**
+
+### Complete dbt build
+
+```powershell
+dbt build
+```
+
+**Result: 18 successful operations — 7 models and 11 tests.**
+
+---
+
+## 13. Installation and Setup
+
+### Prerequisites
+
+Install:
+
+- Python 3.12
+- PostgreSQL
+- pgAdmin 4
+- Git
+- Visual Studio Code
+
+### Step 1: Clone the repository
+
+```powershell
 git clone https://github.com/KishanJangid5/Enterprise_Financial_Data_Processing_Quality_Validation_Pipeline.git
-```
 
-### 2. Navigate to the Project Directory
-
-```bash
 cd Enterprise_Financial_Data_Processing_Quality_Validation_Pipeline
 ```
 
-### 3. Create and Activate a Virtual Environment
-
-**Windows PowerShell:**
+### Step 2: Create a virtual environment
 
 ```powershell
 python -m venv .venv
+
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Dependencies
+### Step 3: Install Python dependencies
 
 ```powershell
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+
+python -m pip install psycopg2-binary python-dotenv
 ```
 
-### 5. Configure PostgreSQL
+Install dbt:
 
-Create a PostgreSQL database:
-
-```sql
-CREATE DATABASE prgx_data_services;
+```powershell
+python -m pip install "dbt-core==1.12.8" "dbt-postgres==1.11.0"
 ```
 
-Connect to the database and create the raw tables:
+Verify the installation:
+
+```powershell
+dbt --version
+```
+
+### Step 4: Create the PostgreSQL database
+
+Create a database named:
+
+```text
+prgx_data_services
+```
+
+Create the following raw tables in that database using pgAdmin Query Tool or psql:
 
 ```sql
 CREATE TABLE raw_invoices (
@@ -499,39 +561,38 @@ CREATE TABLE raw_purchase_orders (
 );
 ```
 
-### 6. Configure Environment Variables
+The Python ingestion script loads data into these existing tables.
+
+### Step 5: Configure database credentials
 
 Create a `.env` file in the project root:
 
-```env
+```text
 DB_HOST=localhost
 DB_NAME=prgx_data_services
 DB_USER=postgres
-DB_PASSWORD=your_postgresql_password
+DB_PASSWORD=your_local_postgresql_password
 DB_PORT=5432
 ```
 
-Use your own local PostgreSQL credentials. Do not commit `.env` to GitHub.
+Replace the example password with your local PostgreSQL password.
 
-### 7. Configure dbt
+Do not commit `.env` to GitHub.
 
-Install the PostgreSQL adapter if it is not already installed:
+### Step 6: Configure dbt
 
-```powershell
-pip install dbt-core dbt-postgres
-```
-
-Configure your dbt profile in:
+Create or update:
 
 ```text
 %USERPROFILE%\.dbt\profiles.yml
 ```
 
-Example configuration:
+Use the following profile structure:
 
 ```yaml
 financial_data_dbt:
   target: dev
+
   outputs:
     dev:
       type: postgres
@@ -544,198 +605,139 @@ financial_data_dbt:
       threads: 4
 ```
 
-Set the password environment variable in your PowerShell session:
+Set the password as a PowerShell environment variable for the current terminal session:
 
 ```powershell
-$env:DBT_PASSWORD = "your_postgresql_password"
+$env:DBT_PASSWORD = "your_local_postgresql_password"
 ```
 
-The dbt profile uses this environment variable independently of the Python `.env` file.
+Use the same local password configured for your database.
 
-### 8. Verify dbt Connection
-
-Navigate to the dbt project:
+Validate the connection:
 
 ```powershell
 cd financial_data_dbt
-```
 
-Run:
-
-```powershell
 dbt debug
 ```
 
-Return to the project root:
+The connection checks should pass before running the pipeline.
+
+---
+
+## 14. Running the Complete Pipeline
+
+Return to the repository root:
 
 ```powershell
 cd ..
 ```
 
-### 9. Execute the Complete Pipeline
+Ensure the virtual environment is active and both `.env` and dbt profile credentials are configured.
 
-From the project root, run:
+Run:
 
 ```powershell
 python .\python\run_pipeline.py
 ```
 
-The orchestrator executes all six pipeline stages automatically.
+The orchestrator executes all six stages automatically.
 
-### 10. Run Python Unit Tests
+To run the Python integration tests:
 
 ```powershell
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-### 11. Check Generated Delivery Files
+---
 
-Navigate to:
+## 15. Important Design Considerations and Limitations
 
-```text
-data/delivery/
-```
+This project is a portfolio implementation using a small synthetic dataset. It demonstrates core data engineering concepts but is not intended to represent a production financial processing platform.
 
-The pipeline generates:
+Some considerations for a production implementation include:
 
-- `accepted_invoices.csv`
-- `rejected_invoices.csv`
-- `review_invoices.csv`
-- `po_reconciliation.csv`
-- `delivery_manifest.csv`
+1. **Duplicate identification:** The current duplicate ranking uses invoice date. Exact ties should use a stable source row identifier or ingestion timestamp in a production system.
+2. **Reconciliation scope:** Rejected invoices are excluded from PO reconciliation. Consequently, incomplete or rejected records may not contribute to the reconciliation totals.
+3. **Overbilling flags:** A positive reconciliation difference is a potential issue requiring investigation, not confirmation of overbilling.
+4. **Full refresh:** Raw tables are truncated and reloaded on each run. Incremental ingestion and historical tracking are not implemented.
+5. **Export replacement:** Files are staged before replacement, but replacing multiple destination files is not a fully atomic multi-file transaction.
+6. **Test environment:** Python integration tests use a live PostgreSQL database and existing delivery files.
+7. **Security:** Credentials are stored outside the repository in local environment configuration.
 
-## 📖 Explore Project Files
-
-\<details> \<summary>\<b>🐍 View Python Scripts\</b>\</summary>
-
-The Python directory contains scripts for:
-
-- Generating synthetic financial datasets.
-- Connecting to PostgreSQL.
-- Loading CSV files into raw database tables.
-- Executing SQL transformations.
-- Validating data quality.
-- Running dbt models and tests.
-- Exporting processed delivery files.
-- Generating the delivery manifest.
-- Orchestrating the complete pipeline.
-- Maintaining pipeline logs.
-
-\</details>
-
-\<details> \<summary>\<b>🗄️ View SQL Transformations\</b>\</summary>
-
-The SQL directory contains five scripts covering:
-
-1. Invoice enrichment.
-2. Data quality exception identification.
-3. Invoice classification.
-4. Purchase order reconciliation.
-5. Delivery views.
-
-\</details>
-
-\<details> \<summary>\<b>🧱 View dbt Models\</b>\</summary>
-
-The dbt project contains staging, intermediate, and mart models.
-
-It also includes schema-level tests and custom SQL tests to validate classification and reconciliation logic.
-
-\</details>
-
-\<details> \<summary>\<b>📤 View Delivery Outputs\</b>\</summary>
-
-The delivery directory contains the final categorized invoice files, PO reconciliation output, and delivery manifest.
-
-These files represent the outputs of the automated processing workflow.
-
-\</details>
-
-## 🛡️ Data Quality & Reliability Considerations
-
-The project demonstrates several data processing and reliability practices:
-
-- Raw data is retained for traceability.
-- Data quality issues are identified through separate validation logic.
-- Invoice discrepancies are classified for review rather than automatically treated as confirmed errors.
-- Database loading uses transaction handling and rollback on failure.
-- SQL transformation scripts execute within a transaction.
-- Pipeline stages return failure status when processing errors occur.
-- Logging captures execution information.
-- Automated tests verify expected record counts and business rules.
-- Sensitive credentials are excluded from source control.
-
-## ⚠️ Project Limitations
-
-This is a portfolio-scale implementation using a small synthetic dataset.
-
-Some areas that could be improved for production-scale workloads include:
-
-- Incremental data processing instead of full refresh.
-- More robust atomic delivery of multiple output files.
-- Stable source-row identifiers for deterministic duplicate handling.
-- Expanded handling of incomplete reconciliation data.
-- Configurable business thresholds and validation rules.
-- Larger datasets and performance testing.
-- Production-grade monitoring and alerting.
-
-The current PO reconciliation logic excludes rejected invoice records. A reconciliation difference is an investigation flag, not proof of overbilling.
-
-## 💡 Key Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- Designing an end-to-end data engineering pipeline.
-- Working with relational databases using PostgreSQL.
-- Writing SQL transformations and validation queries.
-- Connecting Python applications to PostgreSQL.
-- Loading and processing CSV datasets.
-- Implementing transaction management and rollback.
-- Building modular data models using dbt.
-- Developing data quality validation rules.
-- Performing invoice classification and PO reconciliation.
-- Writing Python unit tests and dbt tests.
-- Automating multi-stage workflows.
-- Implementing logging and error handling.
-- Managing project code using Git and GitHub.
-- Documenting technical workflows and project results.
-
-## 🔮 Future Improvements
-
-- Implement incremental data loading.
-- Introduce orchestration using Apache Airflow or Prefect.
-- Add configurable data quality thresholds.
-- Improve reconciliation handling for incomplete records.
-- Implement automated alerts and monitoring.
-- Add larger datasets for scalability testing.
-- Build an interactive reporting dashboard using Power BI.
-- Add CI/CD workflows using GitHub Actions.
-- Extend the pipeline to support additional financial datasets.
-
-## 👨‍💻 About Me
-
-\<div align="center">
-
-### Kishan Jangid
-
-**Aspiring Data Engineer | Python | SQL | PostgreSQL | dbt**
-
-MCA Student at MIT-WPU, Pune
-
-I am passionate about Data Engineering, SQL, Python, databases, and data analytics. I enjoy building practical projects, solving data-related problems, and developing reliable data processing workflows through hands-on learning.
-
-\<p>   \<a href="[https://github.com/KishanJangid5](https://github.com/KishanJangid5)">     \<img src="[https://img.shields.io/badge/GitHub-Visit%20Profile-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Visit%20Profile-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub"/>   \</a>   \<a href="[https://www.linkedin.com/in/kishanjangid/](https://www.linkedin.com/in/kishanjangid/)">     \<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin\&logoColor=white)" alt="LinkedIn"/>   \</a> \</p>
-
-\</div>
+These are known design limitations and opportunities for future development.
 
 ---
 
-\<div align="center">
+## 16. Future Enhancements
 
-**⭐ If you find this project interesting, consider giving it a star!**
+Potential improvements include:
 
-*Turning raw financial data into reliable, actionable information.*
+- Incremental data loading
+- Historical data tracking
+- More advanced data quality rules
+- Configurable invoice variance thresholds
+- Stable source record identifiers
+- Improved transactional delivery publishing
+- Data quality dashboards
+- Workflow orchestration with Prefect or Airflow
+- Automated CI/CD using GitHub Actions
+- Production-grade secrets management
+- Larger datasets and performance testing
 
-### 🚀 Ingest. Validate. Transform. Deliver.
+---
 
-\</div>
+## 17. Skills Demonstrated
+
+This project demonstrates practical experience with:
+
+- Python scripting and automation
+- PostgreSQL database management
+- SQL joins, CTEs, window functions, CASE statements, and aggregations
+- Financial invoice validation
+- Data quality exception handling
+- Invoice classification
+- Purchase order reconciliation
+- dbt staging, intermediate, and mart modeling
+- dbt schema and singular tests
+- Python integration testing
+- Logging and exception handling
+- CSV ingestion and delivery exports
+- Git and GitHub version control
+- End-to-end data pipeline design
+
+---
+
+## 18. Project Validation Summary
+
+The final successful execution produced the following results:
+
+| Validation | Result |
+|---|---:|
+| Python integration tests | 16/16 passed |
+| dbt data tests | 11/11 passed |
+| dbt build operations | 18/18 passed |
+| Pipeline stages | 6/6 completed |
+| Data quality findings | 7 |
+| Accepted invoices | 3 |
+| Rejected invoices | 3 |
+| Review invoices | 2 |
+| PO reconciliation records | 4 |
+
+---
+
+## 19. Repository
+
+**GitHub Repository:**
+
+[Enterprise Financial Data Processing & Quality Validation Pipeline](https://github.com/KishanJangid5/Enterprise_Financial_Data_Processing_Quality_Validation_Pipeline)
+
+---
+
+## Disclaimer
+
+This project was developed independently for learning, demonstration, and portfolio purposes. All financial transaction records and business examples are synthetic. The project does not contain confidential information or represent the proprietary systems, data, or internal processes of PRGX or any other organization.
+
+---
+
+**Built with Python, PostgreSQL, SQL, and dbt.**
